@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1 Month Anniversary! ❤️ Reza & Ayu</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-pink: #ffe5ec;
+            --dark-pink: #fb6f92;
+            --cream: #fff9fb;
+            --gold: #ffb703;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            overflow-x: hidden;
+            color: #444;
+            scroll-behavior: smooth;
+            /* Hati sebagai cursor */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23ff85a1"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+        }
+
+        #heartCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.8rem, 10vw, 5.5rem);
+            color: var(--dark-pink);
+            text-shadow: 3px 3px 0px var(--soft-pink);
+            margin-bottom: 1.5rem;
+        }
+
+        .polaroid-card {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 30px rgba(255, 133, 161, 0.15);
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .polaroid-card:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(255, 133, 161, 0.25);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 300px;
+            background: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .gallery-box {
+            background: white;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .gallery-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Love Meter Styles */
+        .love-meter-section {
+            background: var(--soft-pink);
+            border-radius: 50px;
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .meter-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 30px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--primary-pink);
+            margin: 20px 0;
+        }
+
+        .meter-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-pink), var(--dark-pink));
+            transition: width 2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        .btn-custom {
+            background: linear-gradient(45deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 6px 20px rgba(251, 111, 146, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(251, 111, 146, 0.4);
+            color: white;
+        }
+
+        .surat-cinta {
+            display: none;
+            background: #fff;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            text-align: left;
+            border: 2px dashed var(--primary-pink);
+            box-shadow: 0 20px 50px rgba(255, 133, 161, 0.1);
+        }
+
+        .surat-cinta h4 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 2.5rem;
+        }
+
+        .floating-emoji {
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        footer {
+            padding: 4rem 1rem;
+            margin-top: 4rem;
+            background: white;
+            border-radius: 50px 50px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="animate__animated animate__heartBeat animate__infinite floating-emoji" style="font-size: 4rem;">💖</div>
+        <h1 class="main-title">Happy 1 Month Anniversary!</h1>
+        <div class="bg-white px-4 py-2 rounded-pill shadow-sm mb-4">
+            <p class="mb-0 text-muted">Untuk <b>Ayu Wandira</b>, dari <b>Reza</b> dengan penuh sayang.</p>
+        </div>
+        <a href="#memories" class="btn btn-custom mt-2">Lihat Kenangan Kita ✨</a>
+    </section>
+
+    <!-- Memories Section -->
+    <section id="memories" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 style="font-family: 'Dancing Script'; font-size: 3.5rem; color: var(--dark-pink);">Cerita Kita</h2>
+            <p class="text-muted small">Momen-momen yang tak terlupakan</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Kenangan 1 -->
+            <div class="col-12 col-md-4">
+                <div class="polaroid-card animate__animated animate__fadeInUp">
+                    <div class="img-container">
+                        <img src="img/5129662685_4917917133_1760052166336.png" alt="Awal Jumpa" onerror="this.src='https://via.placeholder.com/400x400?text=Awal+Ketemu'">
+                    </div>
+                    <div class="text-center">
+                        <h6 class="fw-bold mt-2" style="color: var(--dark-pink);">Awal aku ngeliat ayu</h6>
+                        <p class="text-muted small px-2">Ini mungkin pertama kali aku mulai ngobrol dan bercanda dengan kamu. Walaupun awalnya terlihat nggak perhatiin kamu, tapi aku beruntung aku mulai merhatiin kamu.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Kenangan 2 -->
+            <div class="col-12 col-md-4">
+                <div class="polaroid-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="img-container">
+                        <img src="img/IMG-20260221-WA0013.jpg" alt="Pap Pertama" onerror="this.src='https://via.placeholder.com/400x400?text=Pap+Manis'">
+                    </div>
+                    <div class="text-center">
+                        <h6 class="fw-bold mt-2" style="color: var(--dark-pink);">Pap Pertama Kamu</h6>
+                        <p class="text-muted small px-2">Masih ingat banget waktu kamu kirim pap ini. Senang banget rasanya! Meskipun kita jauh (LDR), liat senyum kamu di layar HP aja udah bikin hariku jauh lebih bahagia.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Kenangan 3 -->
+            <div class="col-12 col-md-4">
+                <div class="polaroid-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                    <div class="img-container">
+                        <img src="img/1.png" alt="Masa Depan" onerror="this.src='https://via.placeholder.com/400x400?text=Avatar+Love'">
+                    </div>
+                    <div class="text-center">
+                        <h6 class="fw-bold mt-2" style="color: var(--dark-pink);">Masa Depan</h6>
+                        <p class="text-muted small px-2">Siapa sangka pertemuan kita berawal dari layar game. Meskipun kita cuma bisa ketemu lewat avatar Roblox, aku harapnya kamu selalu bisa menemani ku proses untuk berusaha ketemu dengan kamu di real life nanti.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Meter Section -->
+    <section class="container py-5">
+        <div class="love-meter-section text-center animate__animated animate__fadeIn">
+            <h2 style="font-family: 'Dancing Script'; font-size: 3rem; color: var(--dark-pink);">Meteran Cinta Kita</h2>
+            <p class="text-muted mb-4">Seberapa besar cinta Reza untuk Ayu?</p>
+            
+            <div class="meter-container">
+                <div class="row g-2 mb-3">
+                    <div class="col-5">
+                        <input type="text" class="form-control rounded-pill text-center" value="Reza" readonly>
+                    </div>
+                    <div class="col-2 d-flex align-items-center justify-content-center">
+                        <span style="font-size: 1.5rem;">❤️</span>
+                    </div>
+                    <div class="col-5">
+                        <input type="text" class="form-control rounded-pill text-center" value="Ayu" readonly>
+                    </div>
+                </div>
+                
+                <div class="meter-bar">
+                    <div id="loveFill" class="meter-fill"></div>
+                </div>
+                
+                <h3 id="loveScore" class="fw-bold mt-2" style="color: var(--dark-pink);">0%</h3>
+                <button class="btn btn-custom mt-3" onclick="hitungCinta()">Cek Kadar Cinta! 💓</button>
+                <p id="loveMessage" class="mt-3 italic" style="min-height: 24px; font-style: italic;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container py-5">
+        <div class="text-center mb-5">
+            <h2 style="font-family: 'Dancing Script'; font-size: 3rem; color: var(--dark-pink);">Galeri Gemas</h2>
+        </div>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="gallery-box animate__animated animate__zoomIn">
+                    <div class="gallery-img-wrapper">
+                        <img src="img/3.jpg" alt="Ayu 1" onerror="this.src='https://via.placeholder.com/400x400?text=Ayu+1'">
+                    </div>
+                    <p class="text-center small mt-2 mb-0 text-pink">Cantiknya Ayu ❤️</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="gallery-box animate__animated animate__zoomIn" style="animation-delay: 0.1s;">
+                    <div class="gallery-img-wrapper">
+                        <img src="img/8.png" alt="Ayu 2" onerror="this.src='https://via.placeholder.com/400x400?text=Ayu+2'">
+                    </div>
+                    <p class="text-center small mt-2 mb-0 text-pink">LDR ✨</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="gallery-box animate__animated animate__zoomIn" style="animation-delay: 0.2s;">
+                    <div class="gallery-img-wrapper">
+                        <img src="img/2.jpg" alt="Ayu 3" onerror="this.src='https://via.placeholder.com/400x400?text=Ayu+3'">
+                    </div>
+                    <p class="text-center small mt-2 mb-0 text-pink">Semangatku 🥰</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="gallery-box animate__animated animate__zoomIn" style="animation-delay: 0.3s;">
+                    <div class="gallery-img-wrapper">
+                        <img src="img/4.jpg" alt="Ayu 4" onerror="this.src='https://via.placeholder.com/400x400?text=Ayu+4'">
+                    </div>
+                    <p class="text-center small mt-2 mb-0 text-pink">My Gemash 💖</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="container py-5 text-center">
+        <div id="btnContainer">
+            <div class="floating-emoji" style="font-size: 5rem; cursor: pointer;" onclick="bukaSurat()">✉️</div>
+            <br>
+            <button class="btn btn-custom mt-3" id="btnSurat" onclick="bukaSurat()">Klik untuk Baca Surat 💌</button>
+        </div>
+
+        <div id="surat" class="surat-cinta animate__animated">
+            <h4>Untuk Ayu Wandira Sayang,</h4>
+            <div id="typingContent" class="mt-4"></div>
+            <div id="signature" style="display:none;" class="animate__animated animate__fadeIn text-end mt-4">
+                <p class="fw-bold" style="font-family: 'Caveat', cursive; font-size: 1.8rem;">Selamanya Milikmu, <br> Reza Andhika ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-1" style="font-family: 'Dancing Script'; font-size: 2rem; color: var(--dark-pink);">Happy 1st Month Anniversary ❤️</p>
+            <p class="small text-muted mb-0">Reza Andhika & Ayu Wandira | 07.03 - 07.04</p>
+            <div class="mt-3">🧸🎀🍭</div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- LOVE METER LOGIC ---
+        function hitungCinta() {
+            const fill = document.getElementById('loveFill');
+            const scoreText = document.getElementById('loveScore');
+            const message = document.getElementById('loveMessage');
+            
+            // Animasi reset
+            fill.style.width = '0%';
+            scoreText.innerText = '0%';
+            
+            setTimeout(() => {
+                // Untuk Reza & Ayu, hasilnya selalu infinity
+                const targetScore = 100; 
+                fill.style.width = targetScore + '%';
+                
+                let current = 0;
+                const interval = setInterval(() => {
+                    if(current >= targetScore) {
+                        clearInterval(interval);
+                        scoreText.innerText = "INFINITY %";
+                        message.innerText = "Cintaku ke kamu nggak ada batasnya, Ayu! 🥰";
+                        message.classList.add('animate__animated', 'animate__bounceIn');
+                    } else {
+                        current++;
+                        scoreText.innerText = current + '%';
+                    }
+                }, 20);
+            }, 300);
+        }
+
+        // --- RAIN HEARTS ---
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Heart {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 20;
+                this.size = Math.random() * 15 + 10;
+                this.speed = Math.random() * 1 + 0.5;
+                this.opacity = Math.random() * 0.4 + 0.1;
+                this.emoji = ['❤️', '💕', '🌸', '✨'][Math.floor(Math.random() * 4)];
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillText(this.emoji, this.x, this.y);
+                ctx.restore();
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y < -30) this.reset();
+            }
+        }
+
+        for (let i = 0; i < 30; i++) hearts.push(new Heart());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach(h => { h.update(); h.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- TYPEWRITER ---
+        const pesanText = [
+            "Halo sayangku, Ayu Wandira.",
+            "Terimakasih udah mau menerima sifat ku yang seperti ini dan mencintai setulus hati walaupun kita ada nya saling salah paham, ngambek hal yang kecil atau besar, tapi aku beruntung dengan kesabaran kamu.",
+            "Kamu emang kuat tapi ingat aku ada di sisi kamu jika emang gak kuat lagi. Jangan bosan dengar ocehan atau cerita ku yaa.",
+            "Kamu harus pede dengan apa yang ingin kamu lakukan karna aku gak perna permasalahin apa yang kamu lakukan jika itu benar dan jangan pernah mendam sesuatu apalagi jika aku ngelakukan salah yang gak aku sadari aku ingin saling terbuka soal komunikasi jangan mendem apapun yaa gemasssku lopyuuu.",
+            "Happy 1 month anniversary, sayang! Mari kita buat lebih banyak lagi cerita seru di bulan-bulan berikutnya. Reza sayang banget sama Ayu!"
+        ];
+
+        function bukaSurat() {
+            const btnContainer = document.getElementById('btnContainer');
+            const surat = document.getElementById('surat');
+            const typingArea = document.getElementById('typingContent');
+            const signature = document.getElementById('signature');
+
+            btnContainer.classList.add('animate__animated', 'animate__fadeOut');
+            setTimeout(() => {
+                btnContainer.style.display = 'none';
+                surat.style.display = 'block';
+                surat.classList.add('animate__zoomIn');
+                
+                let p = 0;
+                let c = 0;
+
+                function type() {
+                    if (p < pesanText.length) {
+                        if (c === 0) {
+                            const newPara = document.createElement('p');
+                            newPara.id = `para-${p}`;
+                            newPara.className = 'mb-3';
+                            typingArea.appendChild(newPara);
+                        }
+                        
+                        const current = document.getElementById(`para-${p}`);
+                        current.innerHTML += pesanText[p].charAt(c);
+                        c++;
+
+                        if (c < pesanText[p].length) {
+                            setTimeout(type, 30);
+                        } else {
+                            p++;
+                            c = 0;
+                            setTimeout(type, 500);
+                        }
+                    } else {
+                        signature.style.display = 'block';
+                    }
+                }
+                type();
+            }, 600);
+        }
+    </script>
+</body>
+</html>
